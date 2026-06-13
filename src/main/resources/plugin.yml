@@ -1,0 +1,17 @@
+name: ServerOptimizer
+version: 1.0.0
+main: ua.serveroptimizer.ServerOptimizer
+api-version: 1.21
+author: YourName
+description: RAM & CPU optimization — entity limiter, chunk cleaner, GC, mob stacking, lag monitor
+
+commands:
+  optimizer:
+    description: ServerOptimizer management
+    usage: /optimizer <stats|gc|chunks|entities|reload>
+    permission: optimizer.admin
+
+permissions:
+  optimizer.admin:
+    description: Full access to ServerOptimizer commands
+    default: op

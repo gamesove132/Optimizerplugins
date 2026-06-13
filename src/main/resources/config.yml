@@ -1,0 +1,69 @@
+# ╔════════════════════════════════════╗
+# ║       ServerOptimizer Config       ║
+# ╚════════════════════════════════════╝
+
+# ── Моніторинг TPS / RAM ──────────────────────────────
+monitor:
+  enabled: true
+  # Кожні скільки секунд перевіряти стан сервера
+  interval_seconds: 10
+  # Попереджати адмінів якщо TPS нижче порогу
+  tps_warn_threshold: 17.0
+  # Попереджати якщо RAM зайнята більше N%
+  ram_warn_percent: 85
+  # Повідомлення в чат адмінам
+  notify_admins: true
+
+# ── Автоматичний GC (збирач сміття Java) ─────────────
+auto_gc:
+  enabled: true
+  # Запускати GC якщо вільна RAM < N MB
+  trigger_free_ram_mb: 256
+  # Мінімальний інтервал між запусками GC (секунди)
+  cooldown_seconds: 60
+
+# ── Ліміт мобів на чанк ──────────────────────────────
+entity_limiter:
+  enabled: true
+  # Максимум мобів на один чанк
+  max_mobs_per_chunk: 30
+  # Максимум предметів (дроп) на чанк
+  max_items_per_chunk: 40
+  # Максимум стрил/снарядів на чанк
+  max_projectiles_per_chunk: 20
+  # Перевіряти кожні N секунд
+  check_interval_seconds: 15
+
+# ── Стекування мобів (mob stacking) ──────────────────
+mob_stacking:
+  enabled: true
+  # Радіус в блоках для об'єднання однакових мобів
+  radius: 5
+  # Максимальний розмір стеку
+  max_stack_size: 50
+  # Перевіряти кожні N секунд
+  check_interval_seconds: 20
+
+# ── Очищення предметів на землі ───────────────────────
+item_cleaner:
+  enabled: true
+  # Видаляти предмети що лежать більше N секунд
+  max_age_seconds: 300
+  # Перевіряти кожні N секунд
+  check_interval_seconds: 60
+  # Попереджати гравців за N секунд до очищення
+  warn_before_seconds: 30
+
+# ── Вивантаження порожніх чанків ─────────────────────
+chunk_unloader:
+  enabled: true
+  # Вивантажувати чанки без гравців N секунд
+  unload_after_seconds: 120
+  # Перевіряти кожні N секунд
+  check_interval_seconds: 30
+
+# ── Ліміт частинок та ефектів ────────────────────────
+particle_limiter:
+  enabled: true
+  # Максимум активних файєворків одночасно на сервері
+  max_fireworks: 10
